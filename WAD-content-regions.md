@@ -1,4 +1,20 @@
-## Get file regions:
+## Get WAD type
+
+The `get_wad_type` method returns the WAD type as a string. The returned value will either be be `Is` for a standard WAD, or `ib` for a [boot2](https://wiibrew.org/wiki/Boot2#Format) WAD.
+
+```py
+>>> import libWiiPy
+>>> from libWiiPy import wad
+>>>
+>>> wad_file = open("path/to/file.wad", "rb").read()
+>>> wad_data = wad.WAD(wad_file)
+>>>
+>>> wad_data.get_wad_type()
+'Is'
+```
+In this example, `wad_data` is the input WAD byte stream. 
+
+## Get file regions
 
 The `get_<example>_region` methods return the regions for a given file in a WAD, returning decimal values as `(offset, size)`
 
@@ -14,7 +30,6 @@ Getting the `certificate` region would be done as follows:
 >>> wad_data.get_cert_region()
 (64, 2560)
 ```
-
 In this example, `wad_data` is the input WAD byte stream. 
 
 | Method:                | Purpose:                              |
@@ -38,10 +53,9 @@ Getting the `TMD` would be done as follows:
 >>> wad_file = open("path/to/file.wad", "rb").read()
 >>> wad_data = wad.WAD(wad_file)
 >>>
->>> print(wad_data.get_tmd_data())
+>>> wad_data.get_tmd_data()
 b'\x00\x01\x00\x01PKb\xd8\xc9\xe4\x...
 ```
-
 In this example, `wad_data` is the input WAD byte stream. 
 
 | Method:              | Purpose:                            |
